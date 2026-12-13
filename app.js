@@ -670,6 +670,10 @@ function drawVidare(cx, cy, r, typ, t) {
     ctx.beginPath();
     ctx.moveTo(cx - r * 0.42, cy - r * 0.5); ctx.lineTo(cx - r * 0.42, cy + r * 0.05); ctx.lineTo(cx + r * 0.1, cy - r * 0.2);
     ctx.closePath(); ctx.fill();
+  } else if (typ === 'meny') {
+    /* två rader, som de två lekarna på startsidan */
+    rr(cx - r * 0.46, cy - r * 0.38, r * 0.92, r * 0.30, r * 0.1, '#fffaf3');
+    rr(cx - r * 0.46, cy + r * 0.08, r * 0.92, r * 0.30, r * 0.1, '#fffaf3');
   } else {
     ctx.beginPath();
     ctx.moveTo(cx - r * 0.26, cy - r * 0.42); ctx.lineTo(cx + r * 0.44, cy); ctx.lineTo(cx - r * 0.26, cy + r * 0.42);
@@ -684,9 +688,15 @@ function drawKlar() {
   for (let i = 0; i < n; i++) stjärna(x0 + i * gap, H * (L.land ? 0.27 : 0.21), 14 * L.s, true);
   const r = clamp(Math.min(W, H) * 0.085, 40, 62);
   const by = H * (L.land ? 0.60 : 0.66);
-  drawVidare(W * 0.5, by, r, 'again', G.t);
-  text('En gång till', W * 0.5, by + r + 22 * L.s, 14 * L.s, C.dim);
-  hits.push({ id: 'igen', x: W * 0.5, y: by, w: r * 2.4, h: r * 2.4 });
+  /* två knappar: samma lek igen, och tillbaka till valet av lek (annars nås
+     den andra leken bara genom att ladda om sidan) */
+  const ix = W * 0.5 - r * 1.45, mx = W * 0.5 + r * 1.45;
+  drawVidare(ix, by, r, 'again', G.t);
+  text('En gång till', ix, by + r + 22 * L.s, 14 * L.s, C.dim);
+  hits.push({ id: 'igen', x: ix, y: by, w: r * 2.4, h: r * 2.4 });
+  drawVidare(mx, by, r, 'meny', 0);
+  text('Välj lek', mx, by + r + 22 * L.s, 14 * L.s, C.dim);
+  hits.push({ id: 'meny', x: mx, y: by, w: r * 2.4, h: r * 2.4 });
   const k = { x: W * (L.land ? 0.82 : 0.5), y: H * (L.land ? 0.85 : 0.90), size: Math.min(W * 0.22, H * 0.24, 160) };
   if (!L.land) k.size = Math.min(W * 0.28, 140);
   const bob = Math.sin(G.t * 2.4) * k.size * 0.02;
